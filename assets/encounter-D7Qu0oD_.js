@@ -1,0 +1,1 @@
+import{d as e}from"./main-BIPVNoS_.js";function t(t,n,r,i){e(t,{...n,clan:t.clan},r,!1,void 0,i)}export{t};
