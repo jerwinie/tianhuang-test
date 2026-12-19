@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#211d2a">
+<link rel="icon" href="data:,">
+<title>Tianhuang · Cheongha Market</title>
+  <script type="module" crossorigin src="/assets/index-DGN3RQZW.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+</head>
+<body hidden>
+<canvas id="world" aria-label="Cheongha. Use WASD or drag on the left to move." tabindex="0"></canvas>
+<header>
+  <div id="location"><div><span id="place">Cheongha Market</span><button id="clock" aria-keyshortcuts="T" title="Wait (T)" aria-label="Time and opening hours"><span></span></button><div class="skyBrush"><canvas id="passingSky" width="156" height="42" aria-hidden="true"></canvas></div></div></div>
+  <nav aria-label="Game controls">
+    <button id="fullscreen" aria-keyshortcuts="G" aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen" hidden><i data-art="expand"></i></button>
+    <button id="bag" title="Inventory (I)" aria-label="Inventory" aria-keyshortcuts="I"><i data-art="satchel"></i></button>
+    <button id="quests" title="Quests (Q)" aria-label="Quests" aria-keyshortcuts="Q" aria-haspopup="dialog"><i data-art="book"></i></button>
+    <button id="skills" title="Skills (K)" aria-label="Skills" aria-keyshortcuts="K" aria-haspopup="dialog"><i data-art="skill"></i></button>
+    <button id="audio" aria-keyshortcuts="V" title="Mute sound (V)" aria-label="Sound effects and music" aria-pressed="true"><i data-art="sound"></i></button>
+    <button id="guide" aria-keyshortcuts="H" title="Controls and character (H)" aria-label="Controls"><i data-art="help"></i></button>
+  </nav>
+</header>
+<div id="radar">
+  <button id="map" aria-keyshortcuts="M" title="Enlarge map (M)" aria-label="Enlarge map" aria-haspopup="dialog">
+    <canvas id="directions" width="101" height="101" aria-hidden="true"></canvas>
+  </button>
+    <button id="compass" aria-keyshortcuts="N" title="Reset camera (N) · Red points north" aria-label="Reset camera view"><i><canvas width="21" height="21" aria-hidden="true"></canvas></i></button>
+</div>
+<div id="notice" role="status" hidden></div>
+<div id="stick" aria-label="Move" hidden></div>
+<div class="stickRest" aria-hidden="true"></div>
+<div id="jumpLine" aria-hidden="true" hidden><i></i></div>
+<aside class="frame" id="inspect" hidden>
+  <span id="face"></span><div><button id="person" aria-keyshortcuts="L" aria-haspopup="dialog"></button> <span id="role"></span><small id="activity"></small>
+  <div id="speech" aria-live="polite" aria-atomic="true" hidden></div>
+  </div>
+  <button id="leave" aria-label="Close actions">×</button>
+</aside>
+<div id="replies" role="group" aria-label="Available actions" hidden>
+  <button id="browse" hidden>Browse</button>
+</div>
+<footer>
+  <button id="use" class="frame" hidden><kbd>E</kbd><span></span><small>Tap to talk</small></button>
+</footer>
+<div id="deck">
+  <span id="paceName" role="status"></span>
+  <span id="paceHint" role="status" hidden></span>
+  <button id="pace" data-mode="Walk" aria-keyshortcuts="R" aria-label="Walk. Switch to Run" title="Walk · Switch to Run (R)"><canvas width="64" height="44" aria-hidden="true"></canvas><canvas id="steps" width="23" height="7" aria-hidden="true"></canvas></button>
+</div>
+<div id="thumbActions" role="group" aria-label="Touch actions" hidden>
+  <button id="touchSlash" aria-label="Slash"><i data-art="slash"></i></button>
+  <button id="touchLeap" aria-label="Jump"><i data-art="leap"></i><span>Jump</span></button>
+</div>
+<div id="hint" class="frame" hidden></div>
+<output id="debug" hidden></output>
+<dialog id="panel" aria-labelledby="heading">
+  <div id="satchel" hidden></div>
+  <section id="wardrobe" hidden>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div id="clanPortrait" aria-hidden="true"></div>
+    <div id="clanLore" aria-live="polite"></div>
+    <div class="lineage">
+      <div class="chooseTitle"><h2>Choose your clan</h2><button id="openBag" hidden><i data-art="satchel"></i>Satchel</button></div>
+      <div class="signature"><strong id="clan" aria-live="polite"></strong><span><canvas width="11" height="11" aria-hidden="true"></canvas></span></div>
+      <div class="artPreview">
+        <div id="miniHero"></div>
+        <div><strong id="clanArt"></strong><span id="artDetails"></span></div>
+      </div>
+      <div id="roster" role="group" aria-label="Clans"></div>
+      <button class="gilt" id="tailor">Customize character</button>
+    </div>
+    <div class="fitting" hidden>
+      <button id="backClans" aria-label="Back to clans"></button>
+      <div class="features"><h2>Appearance</h2><button id="boy">Male</button><button id="girl">Female</button></div>
+      <div class="choices"><span>Hairstyle</span><div id="styles" role="group" aria-label="Hairstyle"></div></div>
+      <div class="choices"><span>Hair colour</span><div id="dyes" role="group" aria-label="Hair colour"></div></div>
+      <div class="choices"><span>Skin tone</span><div id="skins" role="group" aria-label="Skin tone"></div></div>
+      <div class="finish"><button id="natural">Clan defaults</button><button class="gilt" id="done"></button></div>
+    </div>
+    <div class="siblings" hidden><div><div id="heroFace"></div>You</div><div><div id="sisterFace"></div>Sister</div></div>
+  </section>
+  <div id="paperText">
+  <div class="title"><h2 id="heading">Controls</h2><div id="questTabs" role="group" aria-label="Quest status" hidden></div><button id="journalMap" aria-keyshortcuts="Q" hidden>Quests</button><button id="close" aria-label="Close">×</button></div>
+  <section id="gambleDesk" hidden></section>
+  <section id="marketWork" hidden></section>
+  <section id="settingsPage" hidden>
+    <div id="padSettings"></div>
+    <div class="motionRow"><span>Reduce motion</span><small>Fewer camera and background effects.</small><button id="motion" aria-label="Reduce motion" aria-pressed="false">Off</button></div>
+  </section>
+  <section id="conversationLog" hidden aria-label="Activity log"></section>
+  <section id="timePage" hidden>
+    <canvas width="336" height="42" id="horizon" aria-hidden="true"></canvas>
+    <div class="hours"><span>South fruit stall <b>07:00 – 18:00</b></span><span>Tea service <b>06:00 – 22:00</b></span></div>
+    <div id="dispatch"></div>
+    <div id="durations" class="bar">
+      <button data-min="60">1 hour</button><button data-min="180">3 hours</button>
+      <button data-until="480">Morning</button><button data-until="1080">Dusk</button><button data-until="1260">Night</button>
+    </div>
+    <div class="timeEnd"><div id="previewTime" role="status"></div><button id="waitNow"></button></div>
+  </section>
+  <section id="controls">
+    <button id="replayOpening">Replay opening</button>
+    <button id="visitEstate">Preview clan estate · Unsaved</button>
+    <button id="tutorialOpen">Guided battle practice · No rewards</button>
+    <div class="bar"><button id="editLook">Character</button><button id="journalOpen">Quests</button><button id="settingsOpen">Settings</button></div>
+    <div class="row"><span>Skills</span><span>Open Skills (K) to review your movement and clan art.</span></div>
+    <div class="row"><span>Track quest</span><span>Open Quests, select a quest and choose Track quest. Follow the arrow. Choose Stop tracking to hide it.</span></div>
+    <div id="touchGuide" hidden>
+      <div class="row"><span>Menus</span><span>Tap your portrait for Character, the bag for Inventory or the time to wait.</span></div>
+      <div class="row"><span>Move</span><span>Drag on the left. Lift to stop.</span></div>
+      <div class="row"><span>Change pace</span><span>Tap the chibi. One mark means Walk, two mean Run, three mean Qinggong.</span></div>
+      <div class="row"><span>Jump</span><span>Tap open ground on either side or tap Jump. In Qinggong, tap again near the top.</span></div>
+      <div class="row"><span>Slash</span><span>Tap the gold slash, even in midair</span></div>
+      <div class="row"><span>Look around</span><span>Swipe on the right to rotate. Pinch to zoom. Tap the compass to reset the view.</span></div>
+      <div class="row"><span>Map</span><span>Enlarge the map. Pick a point and tap Travel, or choose a named destination from the list.</span></div>
+      <div class="row"><span>Interact</span><span>Walk up to someone and tap them or their name to talk. Walk through a shop door to enter or leave.</span></div>
+    </div>
+    <div id="screenTip" class="row" hidden><span>Fullscreen</span><span>For a full-screen view, add the game to your home screen and open it there.</span></div>
+    <div id="keyGuide">
+    <div class="row"><span>Menus</span><span>I for Inventory, C for Character, T to wait, H for Help. Esc closes a menu.</span></div>
+    <div class="row"><span>Move</span><span>WASD, arrows or joystick</span></div>
+    <div class="row"><span>Left click</span><span>Interact up close or slash in the direction you face, even in midair</span></div>
+    <div class="row"><span>Travel</span><span>M expands the corner map. Scroll to zoom, drag to pan, click to travel.</span></div>
+    <div class="row"><span>Sound and screen</span><span>V toggles sound. G toggles fullscreen when available.</span></div>
+    <div class="row"><span>Walk / Run / Qinggong</span><span>Tap the figure, R or gamepad X</span></div>
+    <div class="row"><span>Hold to move faster</span><span>Shift to run</span></div>
+    <div class="row"><span>Jump</span><span>Space, gamepad B or tap open ground</span></div>
+    <div class="row"><span>Actions</span><span>Choose by number. Press L or select a name for recent activity.</span></div>
+    <div class="row"><span>Enter or inspect</span><span>Walk through a doorway, press E or use gamepad A.</span></div>
+    <div class="row"><span>Stop</span><span>Esc or steer manually</span></div>
+    <div class="row"><span>View</span><span>Right-drag or swipe to orbit. Z / X turn, scroll zooms. N or the compass resets the view.</span></div>
+    </div>
+    <div class="bar" id="devTools" hidden><button id="reset">Developer · Return to spawn</button></div>
+  </section>
+  <section id="cartography" hidden>
+    <canvas id="plan" width="920" height="460" aria-label="North up. Select a street or choose a destination."></canvas>
+    <div id="mapBar">
+      <button id="mapMinus" aria-label="Zoom map out">−</button>
+      <button id="mapFit" aria-label="Fit entire map" title="Fit entire map">1×</button>
+      <button id="mapPlus" aria-label="Zoom map in">+</button>
+      <button id="mapTravel" hidden>Travel</button>
+      <div id="legend"><span>You</span><span>Landmark</span></div>
+    </div>
+    <button id="stopRoute" hidden>Stop travel</button>
+    <div class="destinations" role="group" aria-label="Travel destinations"></div>
+  </section>
+  </div>
+</dialog>
+<dialog id="rotate" aria-labelledby="rotateTitle" aria-describedby="rotateHint">
+  <h2 id="rotateTitle">Tianhuang</h2>
+  <div class="turnPhone" data-art="rotatePhone" aria-hidden="true"></div>
+  <button id="playWide" type="button" autofocus>Play in landscape</button>
+  <p id="rotateHint" role="status">The game will turn sideways.</p>
+</dialog>
+<div id="failure" hidden role="alert"></div>
+</body></html>
